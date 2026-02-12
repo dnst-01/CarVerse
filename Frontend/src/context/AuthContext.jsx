@@ -37,6 +37,9 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
+  /**
+   * Standard email/password login
+   */
   const login = async (email, password) => {
     try {
       const res = await api.post('/auth/login', { email, password })
@@ -49,11 +52,15 @@ export const AuthProvider = ({ children }) => {
       console.error('Login error:', error)
       return {
         success: false,
-        message: error.response?.data?.message || error.message || 'Login failed'
+        message: error.response?.data?.message || error.message || 'Login failed',
+        field: error.response?.data?.field
       }
     }
   }
 
+  /**
+   * Standard email/password registration
+   */
   const register = async (username, email, password) => {
     try {
       const res = await api.post('/auth/register', {
@@ -70,8 +77,57 @@ export const AuthProvider = ({ children }) => {
       console.error('Registration error:', error)
       return {
         success: false,
-        message: error.response?.data?.message || error.message || 'Registration failed'
+        message: error.response?.data?.message || error.message || 'Registration failed',
+        field: error.response?.data?.field,
+        status: error.response?.status
       }
+    }
+  }
+
+  /**
+   * Google OAuth login/signup
+   * @param {string} credential - Google ID token
+   */
+  const loginWithGoogle = async (credential) => {
+    try {
+      const res = await api.post('/auth/google', { credential })
+      const { token: newToken, user: userData } = res.data
+      localStorage.setItem('token', newToken)
+      setToken(newToken)
+      setUser(userData)
+      return { success: true, user: userData }
+    } catch (error) {
+      console.error('Google login error:', error)
+      return {
+        success: false,
+        message: error.response?.data?.message || error.message || 'Google sign-in failed'
+      }
+    }
+  }
+
+  /**
+   * Check if email exists (for real-time validation)
+   */
+  const checkEmailExists = async (email) => {
+    try {
+      const res = await api.post('/auth/check-email', { email })
+      return res.data.exists
+    } catch (error) {
+      console.error('Email check error:', error)
+      return false
+    }
+  }
+
+  /**
+   * Check if username exists (for real-time validation)
+   */
+  const checkUsernameExists = async (username) => {
+    try {
+      const res = await api.post('/auth/check-username', { username })
+      return res.data.exists
+    } catch (error) {
+      console.error('Username check error:', error)
+      return false
     }
   }
 
@@ -82,11 +138,21 @@ export const AuthProvider = ({ children }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ 
+      user, 
+      loading, 
+      login, 
+      register, 
+      loginWithGoogle,
+      checkEmailExists,
+      checkUsernameExists,
+      logout 
+    }}>
       {children}
     </AuthContext.Provider>
   )
 }
+
 
 
 

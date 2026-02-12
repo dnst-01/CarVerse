@@ -155,6 +155,70 @@ const Home = () => {
         )}
       </section>
 
+      {/* 🔥 NEW Features Showcase */}
+      <section className="space-y-6">
+        <div className="text-center">
+          <p className="text-xs uppercase tracking-[0.25em] text-[var(--cv-accent)]">✨ New Features</p>
+          <h2 className="text-2xl font-bold text-white">Experience CarVerse Like Never Before</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* AI Recommendation Card */}
+          <Link
+            to="/recommend"
+            className="group card p-6 hover:border-purple-500/50 transition-all duration-300 overflow-hidden relative"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative z-10">
+              <span className="text-5xl mb-4 block group-hover:scale-110 transition-transform duration-300">🤖</span>
+              <h3 className="text-xl font-bold text-white mb-2">AI Car Matchmaker</h3>
+              <p className="text-muted text-sm mb-4">
+                Answer a few questions and our AI will find your perfect car match. No more endless browsing!
+              </p>
+              <span className="text-purple-400 text-sm font-medium group-hover:text-purple-300 flex items-center gap-1">
+                Find your match →
+              </span>
+            </div>
+          </Link>
+
+          {/* 3D Explorer Card */}
+          <Link
+            to="/3d-explorer"
+            className="group card p-6 hover:border-cyan-500/50 transition-all duration-300 overflow-hidden relative"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative z-10">
+              <span className="text-5xl mb-4 block group-hover:scale-110 transition-transform duration-300">🎮</span>
+              <h3 className="text-xl font-bold text-white mb-2">3D Car Explorer</h3>
+              <p className="text-muted text-sm mb-4">
+                Rotate, zoom, and explode cars into their components. Learn about engines, turbos, and more!
+              </p>
+              <span className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300 flex items-center gap-1">
+                Start exploring →
+              </span>
+            </div>
+          </Link>
+
+          {/* Garage Card */}
+          <Link
+            to="/garage"
+            className="group card p-6 hover:border-amber-500/50 transition-all duration-300 overflow-hidden relative"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative z-10">
+              <span className="text-5xl mb-4 block group-hover:scale-110 transition-transform duration-300">🏠</span>
+              <h3 className="text-xl font-bold text-white mb-2">Dream Garage</h3>
+              <p className="text-muted text-sm mb-4">
+                Build and share your dream car collection. Compare your favorites and track total value!
+              </p>
+              <span className="text-amber-400 text-sm font-medium group-hover:text-amber-300 flex items-center gap-1">
+                Open garage →
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {error && (
         <div className="surface p-4 rounded-md text-red-400 border border-red-500/30">
           {error}

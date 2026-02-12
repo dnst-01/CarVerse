@@ -163,8 +163,14 @@ const CarDetails = () => {
             </div>
             <div className="flex gap-3 flex-wrap">
               <Link
+                to={`/cars/${id}/3d`}
+                className="btn-primary flex items-center gap-2"
+              >
+                🎮 Explore in 3D
+              </Link>
+              <Link
                 to={`/compare?ids=${id}`}
-                className="btn-primary"
+                className="px-4 py-2 rounded-md border border-[var(--cv-border)] text-white hover:border-white transition-colors"
               >
                 Compare
               </Link>

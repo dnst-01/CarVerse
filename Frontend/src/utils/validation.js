@@ -102,3 +102,4 @@ export const PASSWORD_REQUIREMENTS = [
   { key: 'hasSpecial', label: 'One special character (!@#$...)', icon: '✨' }
 ]
 
+
